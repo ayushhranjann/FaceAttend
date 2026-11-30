@@ -31,6 +31,8 @@ public final class ApiServer {
         ctx.addServlet(new ServletHolder(new LoginServlet()), "/api/login");
         ctx.addServlet(new ServletHolder(new LogoutServlet()), "/api/logout");
         ctx.addServlet(new ServletHolder(new MeServlet()), "/api/me");
+        ctx.addServlet(new ServletHolder(new StudentServlet()), "/api/students");
+        ctx.addServlet(new ServletHolder(new AttendanceServlet()), "/api/attendance/*");
         server.setHandler(ctx);
         server.start();
     }
