@@ -4,7 +4,7 @@ USE faceattend;
 CREATE TABLE IF NOT EXISTS users (
     user_id      INT AUTO_INCREMENT PRIMARY KEY,
     username     VARCHAR(50)  NOT NULL UNIQUE,
-    password     VARCHAR(255) NOT NULL,
+    password     VARCHAR(100) NOT NULL,
     full_name    VARCHAR(100) NOT NULL,
     role         ENUM('ADMIN', 'TEACHER', 'INSPECTOR') NOT NULL DEFAULT 'TEACHER',
     created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -38,6 +38,6 @@ CREATE TABLE IF NOT EXISTS attendance_records (
 
 
 INSERT IGNORE INTO users (username, password, full_name, role) VALUES
-('admin', 'admin123', 'Administrator', 'ADMIN'),
-('teacher', 'teacher123', 'Class Teacher', 'TEACHER'),
-('inspector', 'inspector123', 'Inspection Officer', 'INSPECTOR');
+('admin', '$2a$10$SfPOjBw0fOUXRMvsH19jH.QWR.AsvLfPzcVQXwaJxfd6l/4CIEpAK', 'Administrator', 'ADMIN'),
+('teacher', '$2a$10$dVJd3vSU/vBMp/LSG2KB4uTTA3JfvblRcQbxxYZ3uWiIMzFIHFD0m', 'Class Teacher', 'TEACHER'),
+('inspector', '$2a$10$smMnpdx5JgtAQ8.mI8pz4eGLnsxpVj4C/IWT5rzThvm9vICvYJtbW', 'Inspection Officer', 'INSPECTOR');
